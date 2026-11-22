@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE KING</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#0d0709">
+<style>
+  :root{--red:#ff1f2d;--red2:#e01020;--bg:#0d0709;--card:#120a0d;--field:#1d1116;--line:rgba(255,255,255,.09);--ink:#f2f2f5;--muted:#9a9aa8;--warn:#f5b042}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:var(--ink);
+    background:radial-gradient(700px 400px at 50% 0%,#3a0d14,var(--bg) 70%),var(--bg);
+    font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bg-img) center/cover no-repeat;filter:blur(6px) saturate(1.15);transform:scale(1.08)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 500px at 50% 40%,rgba(35,6,10,.5),rgba(8,3,5,.88) 80%)}
+  .card{position:relative;width:100%;max-width:440px;background:var(--card);border:1px solid rgba(255,31,45,.6);border-radius:24px;padding:30px 28px 22px;
+    box-shadow:0 0 0 1px rgba(255,31,45,.15),0 0 28px rgba(255,31,45,.45),0 0 90px 4px rgba(255,31,45,.35),0 24px 60px rgba(0,0,0,.6);text-align:center;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+  .logo{position:relative;width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;
+    background:linear-gradient(145deg,#ff4650,var(--red2));box-shadow:0 0 0 4px rgba(255,31,45,.18),0 10px 28px rgba(255,31,45,.4);overflow:hidden}
+  .logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+  h1{margin:0;font-size:1.75rem;font-weight:800;color:var(--red);letter-spacing:.01em}
+  .tag{margin:4px 0 20px;color:var(--muted);font-size:.9rem}
+  .box{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;text-align:left;margin-bottom:22px}
+  .info{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;font-size:.88rem}
+  .info i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:700 .75rem/20px system-ui;text-align:center;font-style:normal;margin-top:1px}
+  .info b{color:var(--red);font-weight:600}
+  summary{cursor:pointer;list-style:none;text-align:center;color:var(--muted);font-weight:600;font-size:.82rem;padding:11px;border-top:1px solid var(--line)}
+  summary::-webkit-details-marker{display:none} summary::after{content:" ⌄"}
+  details[open] summary::after{content:" ⌃"}
+  details ol{margin:0;padding:4px 16px 14px 36px;color:var(--muted);font-size:.86rem}
+  form{text-align:left}
+  label{display:block;font-weight:600;font-size:.82rem;color:#c9c9d3;margin-bottom:8px}
+  input{width:100%;font:inherit;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+  input::placeholder{color:#6d6d7a}
+  input:focus{outline:2px solid var(--red);border-color:transparent}
+  .ex{color:#6d6d7a;font-size:.75rem;margin:7px 0 16px}
+  button{width:100%;font:inherit;font-weight:700;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#ff4650,var(--red2));color:#fff;cursor:pointer;
+    box-shadow:0 8px 22px rgba(255,31,45,.35);transition:filter .15s,transform .1s}
+  button:hover{filter:brightness(1.08)} button:active{transform:scale(.99)} button:disabled{opacity:.6;cursor:wait}
+  button.ghost{background:transparent;box-shadow:none;border:1px solid var(--line);color:var(--muted);margin-top:10px}
+  .out{margin-top:16px;min-height:58px;border:1px solid var(--line);background:#0a0508;border-radius:12px;padding:14px;display:flex;align-items:center;justify-content:center;color:#6d6d7a;font-weight:600}
+  .out>div{width:100%}
+  .code{font:800 2rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#fff;margin-bottom:6px;user-select:all}
+  .small{font-size:.8rem;color:var(--muted);font-weight:400;margin:6px 0 12px}.timer{color:var(--warn)}
+  .err{background:rgba(255,31,45,.12);border:1px solid rgba(255,31,45,.4);color:#ffb3b6;padding:10px 12px;border-radius:10px;margin:0 0 14px;font-size:.88rem;text-align:left}
+  .contact-title{margin:18px 0 0;color:var(--muted);font-size:.85rem}
+  .contact-title b{color:var(--ink);font-weight:600}
+  .contact{display:flex;gap:10px;margin-top:10px}
+  .contact a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.88rem;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:border-color .15s,background .15s}
+  .contact a:hover{border-color:var(--red);background:rgba(255,31,45,.1)}
+  .contact svg{width:18px;height:18px;fill:currentColor}
+  footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:#6d6d7a;font-size:.75rem}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">🤖<img class="logo-img" alt="" hidden></div>
+  <h1>THE KING</h1>
+  <p class="tag">Connecte ton compte WhatsApp</p>
+
+  <div class="box">
+    <div class="info"><i>i</i><span>Entre ton numéro WhatsApp, clique sur <b>Générer le code</b> pour obtenir ton code d'appairage à 8 caractères.</span></div>
+    <details>
+    <summary>Afficher les instructions</summary>
+    <ol>
+      <li>Ouvre WhatsApp sur ton téléphone.</li>
+      <li>Android : menu ⋮ puis <b>Appareils connectés</b>.</li>
+      <li>iPhone : <b>Réglages</b> puis <b>Appareils connectés</b>.</li>
+      <li>Touche <b>Connecter un appareil</b>, puis <b>« Connecter avec le numéro de téléphone »</b>.</li>
+      <li>Entre le code affiché ici.</li>
+    </ol>
+    </details>
+  </div>
+
+  <p id="err" class="err" hidden></p>
+
+  <form id="form">
+    <label for="phone">Entre ton numéro WhatsApp avec l'indicatif du pays</label>
+    <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="2250700000000" required>
+    <p class="ex">Exemple : 2250700000000 (225 pour la Côte d'Ivoire)</p>
+    <button id="go">🔑 Générer le code</button>
+  </form>
+
+  <div class="out" id="out">
+    <span id="placeholder">Ton code apparaîtra ici</span>
+    <div id="codeView" hidden>
+      <div class="code" id="code">········</div>
+      <div class="small timer" id="timer"></div>
+      <button id="copy" type="button">Copier le code</button>
+      <button class="ghost" id="cancel" type="button">Annuler</button>
+    </div>
+    <div id="waitView" hidden>⏳ Génération du code…</div>
+    <div id="doneView" hidden>
+      <div style="font-size:2rem">✅</div>
+      <div style="color:var(--ink)">Bot connecté !</div>
+      <div class="small" id="doneInfo"></div>
+      <div class="small">Écris <b>.menu</b> sur WhatsApp pour voir les commandes.</div>
+      <button class="ghost" id="stop" type="button">Arrêter mon bot</button>
+    </div>
+  </div>
+
+  <p class="contact-title">Une question ou un souci ? <b>Contacte le créateur</b> :</p>
+  <div class="contact">
+    <a href="https://wa.me/2250502546899" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8zm-3.1 3.9c-.2 0-.5.07-.75.35-.26.28-1 1-1 2.4s1.03 2.8 1.17 3c.14.2 2 3.2 4.9 4.37 2.4.95 2.9.76 3.4.72.52-.05 1.7-.7 1.93-1.37.24-.67.24-1.25.17-1.37-.07-.12-.26-.2-.55-.33-.28-.15-1.7-.84-1.95-.94-.27-.1-.46-.14-.65.14-.2.28-.74.93-.9 1.12-.17.2-.33.22-.62.07-.28-.14-1.2-.44-2.28-1.4-.85-.76-1.42-1.7-1.58-1.98-.17-.28-.02-.43.12-.58.13-.13.28-.33.42-.5.14-.16.18-.28.28-.47.1-.2.05-.36-.02-.5-.07-.15-.65-1.6-.9-2.18-.23-.56-.47-.48-.65-.49z"/></svg>WhatsApp</a>
+    <a href="https://t.me/Ariel_475" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.1 2.8 11.4c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.4.8.8.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.6-1.4zM8.6 13.7l9.6-6c.5-.3.9-.1.5.2l-7.9 7.1-.3 3.4-1.9-4.7z"/></svg>Telegram</a>
+  </div>
+
+  <footer>© 2026 THE KING</footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  // Images (réglables dans config.js) : fond + logo. Si une image ne charge pas,
+  // le design reste correct (dégradé rouge/noir).
+  function setImages(){
+    var bg = window.PAIR_BG_IMAGE, logo = window.PAIR_LOGO_IMAGE;
+    if (bg) document.documentElement.style.setProperty("--bg-img", 'url("' + bg + '")');
+    if (logo) Array.prototype.forEach.call(document.querySelectorAll(".logo-img"), function(i){
+      i.src = logo; i.hidden = false; i.onerror = function(){ i.hidden = true; };
+    });
+  }
+  // Adresse du serveur du bot : à régler dans config.js (même dossier).
+  var API = String(window.PAIR_API || "").replace(/\/+$/, "");
+
+  function getSid(){
+    var sid = null;
+    try { sid = localStorage.getItem("theking_sid"); } catch(e){}
+    if (!sid || !/^[a-f0-9]{48}$/.test(sid)) {
+      var a = new Uint8Array(24); crypto.getRandomValues(a);
+      sid = Array.prototype.map.call(a, function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+      try { localStorage.setItem("theking_sid", sid); } catch(e){}
+    }
+    return sid;
+  }
+  var SID = getSid();
+
+  var $ = function(id){ return document.getElementById(id); };
+  var views = { none:$("placeholder"), code:$("codeView"), wait:$("waitView"), done:$("doneView") };
+  setImages();
+  function show(name){ for (var k in views) views[k].hidden = (k !== name); }
+  function showErr(msg){ $("err").textContent = msg || ""; $("err").hidden = !msg; }
+
+  function api(method, path, body){
+    return fetch(API + path, {
+      method: method,
+      headers: { "Content-Type":"application/json", "X-Sid": SID },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function(r){ return r.json().catch(function(){ return {ok:false,error:"Réponse invalide."}; }); });
+  }
+
+  var poll = null, codeSince = 0, lastCode = null;
+  function startPolling(){ if (!poll) poll = setInterval(refresh, 2000); refresh(); }
+  function stopPolling(){ clearInterval(poll); poll = null; }
+
+  function idle(msg){
+    stopPolling(); lastCode = null; show("none"); showErr(msg || "");
+    $("go").disabled = false; $("form").hidden = false;
+  }
+
+  function refresh(){
+    api("GET", "/api/status").then(function(s){
+      if (!s.ok) { showErr(s.error); return; }
+      if (s.status === "connected" && s.active) {
+        stopPolling(); showErr(""); $("form").hidden = true;
+        $("doneInfo").textContent = [s.name, s.phone].filter(Boolean).join(" · ");
+        show("done");
+      } else if (s.active && (s.status === "pairing" || s.status === "reconnecting")) {
+        $("form").hidden = true; showErr("");
+        if (s.code) {
+          if (s.code !== lastCode) { lastCode = s.code; codeSince = Date.now(); }
+          $("code").textContent = s.code; show("code");
+        } else show("wait");
+      } else {
+        if (s.phone && !$("phone").value) $("phone").value = s.phone;
+        idle(s.notice && s.status !== "connected" ? s.notice : "");
+      }
+    }).catch(function(){ showErr("Serveur injoignable."); });
+  }
+
+  setInterval(function(){
+    if ($("codeView").hidden || !codeSince) return;
+    var left = 60 - Math.floor((Date.now() - codeSince) / 1000);
+    $("timer").textContent = left > 0 ? "Expire dans ~" + left + " s" : "Peut-être expiré : un nouveau code arrive automatiquement";
+  }, 1000);
+
+  $("form").addEventListener("submit", function(e){
+    e.preventDefault(); showErr("");
+    $("go").disabled = true;
+    api("POST", "/api/pair", { phone: $("phone").value.replace(/\D/g, "") }).then(function(r){
+      if (!r.ok) { showErr(r.error || "Erreur."); $("go").disabled = false; return; }
+      show("wait"); startPolling();
+    }).catch(function(){ showErr("Serveur injoignable."); $("go").disabled = false; });
+  });
+
+  $("copy").addEventListener("click", function(){
+    var b = $("copy"), t = $("code").textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){
+      b.textContent = "Code copié !"; setTimeout(function(){ b.textContent = "Copier le code"; }, 1500);
+    }).catch(function(){
+      var r = document.createRange(); r.selectNodeContents($("code"));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    });
+  });
+
+  function stop(){ api("POST", "/api/stop").then(function(){ idle(""); }); }
+  $("cancel").addEventListener("click", stop);
+  $("stop").addEventListener("click", stop);
+
+
+  // ---- Musique d'ambiance (config.js : PAIR_MUSIC = un lien ou une liste) ----
+  // Lancée automatiquement dès l'ouverture. Si le navigateur bloque le son
+  // automatique (cas fréquent, surtout sur iPhone), elle démarre au tout
+  // premier toucher/clic. Plusieurs musiques = playlist (départ au hasard,
+  // puis elles s'enchaînent en boucle). Le volume se règle avec le téléphone.
+  (function(){
+    var list = [].concat(window.PAIR_MUSIC || []).filter(Boolean);
+    if (!list.length) return;
+    var idx = Math.floor(Math.random() * list.length), fails = 0, started = false;
+    var audio = new Audio();
+    audio.preload = "auto"; audio.loop = list.length === 1;
+    audio.volume = typeof window.PAIR_MUSIC_VOLUME === "number" ? window.PAIR_MUSIC_VOLUME : 0.5;
+    function load(){ audio.src = list[idx]; }
+    function play(){ var p = audio.play(); if (p && p.catch) p.catch(function(){}); }
+    function next(){ idx = (idx + 1) % list.length; load(); play(); }
+    audio.addEventListener("ended", next);
+    audio.addEventListener("error", function(){ if (++fails < list.length) next(); });
+    audio.addEventListener("playing", function(){ fails = 0; started = true; unbind(); });
+    var evs = ["pointerdown","touchend","click","keydown"];
+    function onGesture(){ if (!started) play(); }
+    function unbind(){ evs.forEach(function(e){ document.removeEventListener(e, onGesture, true); }); }
+    evs.forEach(function(e){ document.addEventListener(e, onGesture, true); });
+    load(); play();                                   // 1) essai automatique
+    audio.addEventListener("canplay", function(){ if (!started) play(); }); // 2) dès que c'est chargé
+  })();
+
+  startPolling(); // reprend là où on s'était arrêté si on recharge la page
+})();
+</script>
+</body>
+</html>
