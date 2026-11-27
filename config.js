@@ -6,8 +6,8 @@ window.PAIR_API = "";
 
 // Images du site (liens directs ou fichiers du dossier, ex : "bot.jpg").
 // Fond d'écran (assombri automatiquement) et logo rond du bot.
-window.PAIR_BG_IMAGE   = "https://i.ibb.co/r262sRtx/Le-Roi-sur-le-Tr-ne-d-Or.png";
-window.PAIR_LOGO_IMAGE = "https://i.ibb.co/r262sRtx/Le-Roi-sur-le-Tr-ne-d-Or.png";
+window.PAIR_BG_IMAGE   = "https://i.ibb.co/Psnb21Cz/Le-Roi-sur-le-Tr-ne-d-Or-2-1.png";
+window.PAIR_LOGO_IMAGE = "https://i.ibb.co/Psnb21Cz/Le-Roi-sur-le-Tr-ne-d-Or-2-1.png";
 
 // Musiques jouées sur la page (démarrent au premier clic du visiteur).
 // Une liste de liens directs mp3 (ex : hébergés sur https://catbox.moe) ou de
