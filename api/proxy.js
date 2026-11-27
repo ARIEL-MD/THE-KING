@@ -6,7 +6,7 @@
 //
 // Adresse du bot : variable d'environnement BOT_URL (réglages Vercel), sinon
 // la valeur ci-dessous.
-const DEFAULT_BOT_URL = "http://93.177.64.145:7764";
+const DEFAULT_BOT_URL = "http://panel.bwmxmd.co.ke:27203";
 
 const ALLOWED = /^(pair|status|stop|admin\/(instances|kill|killall|rename))$/;
 
